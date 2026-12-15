@@ -13,7 +13,6 @@ const countdownEls = {
   targetDateText: document.getElementById("targetDateText")
 };
 
-const mapPhaseEl = document.getElementById("mapPhase");
 const mapNoteEl = document.getElementById("mapNote");
 const recenterMapBtn = document.getElementById("recenterMapBtn");
 const teamTaskBtn = document.getElementById("teamTaskBtn");
@@ -167,7 +166,6 @@ function updateMapForDate(targetEdition, now = new Date(), options = {}) {
   }
 
   lastStageKey = stageKey;
-  mapPhaseEl.textContent = `${stage.phase}`;
   mapNoteEl.textContent = stage.note;
 
   if (stageKey === "exact") {
@@ -245,8 +243,6 @@ function updateCountdown() {
   const friday = targetEdition.fridayBeforePentecost;
   const mondayEnd = targetEdition.pentecostMondayEnd;
 
-  //countdownEls.targetDateText.textContent = `Doelmoment: vrijdag ${formatDateNl(friday)} (${targetEdition.year})`;
-  //countdownEls.targetDateText.textContent = `Pinksterweekend van vrijdag 14 tot maandag 17 Mei ${targetEdition.year}`;
   countdownEls.targetDateText.textContent = `Pinksterweekend van 14 tot 17 Mei`;
 
   if (now < friday) {
@@ -271,7 +267,6 @@ function updateCountdown() {
     countdownEls.hours.textContent = pad(remaining.hours);
     countdownEls.minutes.textContent = pad(remaining.minutes);
     countdownEls.seconds.textContent = pad(remaining.seconds);
-    //countdownEls.targetDateText.textContent = `Doelmoment: vrijdag ${formatDateNl(nextEdition.fridayBeforePentecost)} (${nextEdition.year})`;
     countdownEls.targetDateText.textContent = `Doelmoment: pinksteren ${nextEdition.year}`;
     countdownEls.status.textContent = "Nieuwe editie actief: aftellen is opnieuw gestart.";
   }
