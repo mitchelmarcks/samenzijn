@@ -16,13 +16,6 @@ const countdownEls = {
 const mapPhaseEl = document.getElementById("mapPhase");
 const mapNoteEl = document.getElementById("mapNote");
 const recenterMapBtn = document.getElementById("recenterMapBtn");
-const teamCountdownEls = {
-  days: document.getElementById("teamDays"),
-  hours: document.getElementById("teamHours"),
-  minutes: document.getElementById("teamMinutes"),
-  seconds: document.getElementById("teamSeconds"),
-  status: document.getElementById("teamRevealStatus")
-};
 const galleryItems = document.querySelectorAll(".gallery-item");
 const lightboxEl = document.getElementById("imageLightbox");
 const lightboxImageEl = document.getElementById("lightboxImage");
@@ -246,14 +239,12 @@ function updateCountdown() {
   const now = new Date();
   const targetEdition = getTargetEdition(now);
 
-  updateTeamRevealCountdown(now);
-
   const friday = targetEdition.fridayBeforePentecost;
   const mondayEnd = targetEdition.pentecostMondayEnd;
 
   //countdownEls.targetDateText.textContent = `Doelmoment: vrijdag ${formatDateNl(friday)} (${targetEdition.year})`;
   //countdownEls.targetDateText.textContent = `Pinksterweekend van vrijdag 14 tot maandag 17 Mei ${targetEdition.year}`;
-  countdownEls.targetDateText.textContent = `Pinksterweekend van vrijdag 14 tot maandag 17 Mei`;
+  countdownEls.targetDateText.textContent = `Pinksterweekend van 14 tot 17 Mei`;
 
   if (now < friday) {
     const remaining = getRemainingParts(friday, now);
@@ -283,26 +274,6 @@ function updateCountdown() {
   }
 
   updateMapForDate(targetEdition, now);
-}
-
-function updateTeamRevealCountdown(now) {
-  const revealDate = new Date(2027, 2, 1);
-  const remaining = getRemainingParts(revealDate, now);
-
-  if (remaining.diff <= 0) {
-    teamCountdownEls.days.textContent = "00";
-    teamCountdownEls.hours.textContent = "00";
-    teamCountdownEls.minutes.textContent = "00";
-    teamCountdownEls.seconds.textContent = "00";
-    teamCountdownEls.status.textContent = "Vanaf vandaag mogen de spelersnamen bekend worden gemaakt.";
-    return;
-  }
-
-  teamCountdownEls.days.textContent = pad(remaining.days);
-  teamCountdownEls.hours.textContent = pad(remaining.hours);
-  teamCountdownEls.minutes.textContent = pad(remaining.minutes);
-  teamCountdownEls.seconds.textContent = pad(remaining.seconds);
-  teamCountdownEls.status.textContent = "De teamindeling wordt bekendgemaakt op 1 maart 2027.";
 }
 
 updateCountdown();

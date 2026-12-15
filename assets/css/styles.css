@@ -275,7 +275,7 @@ main {
 .team-reveal-panel {
   overflow: hidden;
   position: relative;
-  text-align: center;
+  text-align: left;
   background:
     radial-gradient(ellipse at 50% 130%, rgba(45, 166, 109, 0.2), transparent 58%),
     rgba(255, 255, 255, 0.92);
@@ -291,8 +291,7 @@ main {
   font-weight: 700;
 }
 
-.team-reveal-date,
-.team-reveal-status {
+.team-reveal-date {
   margin: 8px 0 0;
   color: #2b5845;
 }
@@ -324,37 +323,6 @@ main {
   background-image: linear-gradient(rgba(251, 255, 252, 0.82), rgba(251, 255, 252, 0.82)), url("../images/Kirgizie-Flag.jpg");
 }
 
-.team-countdown {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 110px));
-  justify-content: center;
-  gap: 12px;
-  margin-top: 22px;
-}
-
-.team-countdown-unit {
-  display: grid;
-  gap: 2px;
-  padding: 12px 8px;
-  border: 1px solid rgba(31, 106, 76, 0.2);
-  border-radius: 14px;
-  background: linear-gradient(150deg, #f5fff8, #e8f8ee);
-}
-
-.team-countdown-unit span:first-child {
-  color: var(--green-900);
-  font-size: 1.8rem;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.team-countdown-unit span:last-child {
-  color: #38634f;
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
 .info-card {
   background: #fbfffc;
   border: 1px solid rgba(31, 106, 76, 0.2);
@@ -364,6 +332,33 @@ main {
 
 .info-card h3 {
   margin-bottom: 8px;
+}
+
+.program-agenda {
+  display: grid;
+  gap: 0;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.program-agenda li {
+  display: grid;
+  grid-template-columns: minmax(130px, 0.3fr) 1fr;
+  align-items: baseline;
+  gap: 18px;
+  padding: 16px 0;
+  border-top: 1px solid rgba(31, 106, 76, 0.16);
+}
+
+.program-agenda h3 {
+  margin: 0;
+  color: var(--green-700);
+  font-size: 1.15rem;
+}
+
+.program-agenda p {
+  margin: 0;
 }
 
 .badge {
@@ -525,7 +520,8 @@ footer {
     font-size: clamp(2.1rem, 9vw, 3.5rem);
   }
 
-  .team-countdown {
-    grid-template-columns: repeat(2, minmax(0, 110px));
+  .program-agenda li {
+    grid-template-columns: 1fr;
+    gap: 4px;
   }
 }
