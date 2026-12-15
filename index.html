@@ -16,8 +16,13 @@
   <div class="bg-shape bg-shape-2" aria-hidden="true"></div>
 
   <header class="hero">
+    <!--<p class="club-tag">SDZZ <span aria-hidden="true">·</span> Zevenaar</p>-->
     <p class="eyebrow">Jaarlijkse voetbalvrienden-editie</p>
-    <h1>SamenZijn</h1>
+    <div class="hero-title-lockup">
+      <img class="club-logo" src="assets/images/SDZZ-Logo.png" alt="Logo van voetbalvereniging SDZZ">
+      <h1>SamenZijn</h1>
+      <img class="club-logo" src="assets/images/SDZZ-Logo.png" alt="" aria-hidden="true">
+    </div>
     <p class="intro">
       Een weekend dat al jaren draait om vriendschap, verhalen en samen herinneringen maken.
       Deze onepager groeit mee naarmate we dichter bij de volgende editie komen.
@@ -26,7 +31,7 @@
 
   <main>
     <section class="panel countdown-panel" aria-labelledby="countdown-title">
-      <h2 id="countdown-title">Countdown naar de volgende editie</h2>
+      <h2 id="countdown-title">Countdown naar SamenZijn 2027</h2>
       <p class="target-date" id="targetDateText">Volgende editie wordt berekend...</p>
 
       <div class="countdown-grid" id="countdownGrid" aria-live="polite">
@@ -53,7 +58,7 @@
 
     <section class="panel map-panel" aria-labelledby="map-title">
       <div class="map-header">
-        <h2 id="map-title">Locatie van de volgende editie</h2>
+        <h2 id="map-title">Locatie</h2>
         <div class="map-tools">
           <span class="phase-pill" id="mapPhase">Fase wordt bepaald...</span>
           <button type="button" class="center-btn" id="recenterMapBtn" aria-label="Centreer kaart op de huidige fase">
@@ -67,12 +72,56 @@
       <div id="map" role="region" aria-label="OpenStreetMap weergave van locatie-opbouw"></div>
     </section>
 
+    <section class="panel team-reveal-panel" aria-labelledby="teams-title">
+      <!--<p class="eyebrow">De spelersnamen blijven nog even in de kleedkamer</p>-->
+      <!--De teamindeling wordt bekendgemaakt op 1 maart 2027.-->
+      <h2 id="teams-title">De Teamindeling</h2>
+      <p class="team-reveal-date">De teams zijn bekend. Wie erin zitten nog niet.</p>
+      <div class="team-countdown" id="teamCountdown" aria-live="polite">
+        <div class="team-countdown-unit">
+          <span id="teamDays">00</span>
+          <span>Dagen</span>
+        </div>
+        <div class="team-countdown-unit">
+          <span id="teamHours">00</span>
+          <span>Uren</span>
+        </div>
+        <div class="team-countdown-unit">
+          <span id="teamMinutes">00</span>
+          <span>Minuten</span>
+        </div>
+        <div class="team-countdown-unit">
+          <span id="teamSeconds">00</span>
+          <span>Seconden</span>
+        </div>
+      </div>
+      <p class="team-reveal-status" id="teamRevealStatus"></p>
+      <div class="info-grid teams-grid">
+        <article class="info-card team-card-belize">
+          <h3>Belize</h3>
+          <p>Teamindeling volgt...</p>
+        </article>
+        <article class="info-card team-card-burundi">
+          <h3>Burundi</h3>
+          <p>Teamindeling volgt...</p>
+        </article>
+        <article class="info-card team-card-guyana">
+          <h3>Guyana</h3>
+          <p>Teamindeling volgt...</p>
+        </article>
+        <article class="info-card team-card-kirgizie">
+          <h3>Kirgizië</h3>
+          <p>Teamindeling volgt...</p>
+        </article>
+      </div>
+    </section>
+
     <section class="panel info-panel" aria-labelledby="release-title">
       <h2 id="release-title">Wat geven we wanneer vrij?</h2>
       <div class="info-grid">
         <article class="info-card">
           <h3>Groepsindeling</h3>
-          <p>Tussen de 25 en 30 vrienden per editie. Teams en kamers worden stapsgewijs bekendgemaakt.</p>
+          <p>De landen zijn bekend; de namen van de teamleden volgen op 1 maart 2027. Daarna delen we teams en kamers stapsgewijs.</p>
           <span class="badge">Binnenkort update</span>
         </article>
         <article class="info-card">

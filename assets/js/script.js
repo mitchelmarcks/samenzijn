@@ -16,6 +16,13 @@ const countdownEls = {
 const mapPhaseEl = document.getElementById("mapPhase");
 const mapNoteEl = document.getElementById("mapNote");
 const recenterMapBtn = document.getElementById("recenterMapBtn");
+const teamCountdownEls = {
+  days: document.getElementById("teamDays"),
+  hours: document.getElementById("teamHours"),
+  minutes: document.getElementById("teamMinutes"),
+  seconds: document.getElementById("teamSeconds"),
+  status: document.getElementById("teamRevealStatus")
+};
 const galleryItems = document.querySelectorAll(".gallery-item");
 const lightboxEl = document.getElementById("imageLightbox");
 const lightboxImageEl = document.getElementById("lightboxImage");
@@ -33,21 +40,17 @@ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
 }).addTo(map);
 
 let focusMarker = null;
+let exactLocationMarker = null;
 let lastStageKey = null;
 
 const locations = {
   europe: { center: [54.5, 15], zoom: 4, phase: "Ergens in Europa...", note: "Brede aanloop: we tonen Europa." },
-  benelux: { center: [50.85, 4.35], zoom: 6, phase: "Benelux", note: "Halverwege de aanloop: focus op de Benelux." },
-  country: {
-    center: [51.1657, 10.4515],
-    zoom: 7,
-    phase: "Bestemmingsland",
-    note: "Vier maanden vooraf tonen we het land van bestemming."
-  },
-  region: { center: [50.97, 6.95], zoom: 8, phase: "Regio", note: "Per maand zoomen we verder in op de regio." },
-  province: { center: [50.94, 6.96], zoom: 9, phase: "Omgeving", note: "Nog dichterbij: de omgeving wordt zichtbaar." },
-  city: { center: [50.9375, 6.9603], zoom: 10, phase: "Stadsniveau", note: "Laatste maand: richting stadsniveau." },
-  exact: { center: [50.9413, 6.9583], zoom: 12, phase: "Exacte zone", note: "Bijna zover: locatiegebied in detail." }
+  benelux: { center: [50.85, 4.35], zoom: 6, phase: "Benelux", note: "Naarmate de tijd vordert komen we dichter bij onze locatie." },
+  country: { center: [17.1899, -88.4976], zoom: 8, phase: "Land", note: "Je ziet nu het land van bestemming, blijf de site volgen voor verdere updates."},
+  region: { center: [-3.3731, 29.9189], zoom: 10, phase: "Regio", note: "Weer een stukje dichter bij onze locatie." },
+  province: { center: [4.8604, -58.9302], zoom: 11, phase: "Omgeving", note: "Zie jij al waar we heen gaan?." },
+  city: { center: [41.2044, 74.7661], zoom: 12, phase: "Stad", note: "Het weekend komt dichterbij, wat dacht je van een kroegentochtje." },
+  exact: { center: [46.8182, 8.2275], zoom: 16, phase: "Accomodatie", note: "Locatie bekend!! pak je tas en maak je gereed voor een geweldige editie!" }
 };
 
 function getEasterSunday(year) {
@@ -131,61 +134,24 @@ function pad(value) {
 
 function resolveMapStage(daysToFriday) {
   const monthsToFriday = daysToFriday / 30.44;
-
-  if (monthsToFriday > 6) {
-    return locations.europe;
-  }
-
-  if (monthsToFriday > 4) {
-    return locations.benelux;
-  }
-
-  if (monthsToFriday > 3) {
-    return locations.country;
-  }
-
-  if (monthsToFriday > 2) {
-    return locations.region;
-  }
-
-  if (monthsToFriday > 1) {
-    return locations.province;
-  }
-
-  if (daysToFriday > 0) {
-    return locations.city;
-  }
-
+  if (monthsToFriday > 6) { return locations.europe; }
+  if (monthsToFriday > 4) { return locations.benelux; }
+  if (daysToFriday > 60) { return locations.country; }
+  if (daysToFriday > 50) { return locations.region; }
+  if (daysToFriday > 40) { return locations.province; }
+  if (daysToFriday > 30) { return locations.city; }
   return locations.exact;
 }
 
 function getStageKey(daysToFriday) {
   const monthsToFriday = daysToFriday / 30.44;
 
-  if (monthsToFriday > 6) {
-    return "europe";
-  }
-
-  if (monthsToFriday > 4) {
-    return "benelux";
-  }
-
-  if (monthsToFriday > 3) {
-    return "country";
-  }
-
-  if (monthsToFriday > 2) {
-    return "region";
-  }
-
-  if (monthsToFriday > 1) {
-    return "province";
-  }
-
-  if (daysToFriday > 0) {
-    return "city";
-  }
-
+  if (monthsToFriday > 6) { return "europe"; }
+  if (monthsToFriday > 4) { return "benelux"; }
+  if (daysToFriday > 60) { return "country"; }
+  if (daysToFriday > 50) { return "region"; }
+  if (daysToFriday > 40) { return "province"; }
+  if (daysToFriday > 30) { return "city"; }
   return "exact";
 }
 
@@ -205,11 +171,34 @@ function updateMapForDate(targetEdition, now = new Date(), options = {}) {
   }
 
   lastStageKey = stageKey;
-  mapPhaseEl.textContent = `Fase: ${stage.phase}`;
+  mapPhaseEl.textContent = `${stage.phase}`;
   mapNoteEl.textContent = stage.note;
 
+  if (stageKey === "exact") {
+    if (focusMarker) {
+      map.removeLayer(focusMarker);
+      focusMarker = null;
+    }
+
+    if (!exactLocationMarker) {
+      exactLocationMarker = L.circleMarker(stage.center, {
+        radius: 10,
+        color: "#1f6a4c",
+        weight: 3,
+        fillColor: "#2da66d",
+        fillOpacity: 0.75,
+        interactive: false
+      }).addTo(map);
+    } else {
+      exactLocationMarker.setLatLng(stage.center);
+    }
+  } else if (exactLocationMarker) {
+    map.removeLayer(exactLocationMarker);
+    exactLocationMarker = null;
+  }
+
   const revealPointDays = 31;
-  if (daysToFriday <= revealPointDays) {
+  if (daysToFriday <= revealPointDays && stageKey !== "exact") {
     if (!focusMarker) {
       focusMarker = L.marker(stage.center).addTo(map);
     } else {
@@ -221,15 +210,50 @@ function updateMapForDate(targetEdition, now = new Date(), options = {}) {
   }
 }
 
+function scheduleMapPulse() {
+  const delay = 2500 + Math.random() * 2500;
+
+  window.setTimeout(() => {
+    const mapSize = map.getSize();
+
+    if (lastStageKey !== "exact" && mapSize.x > 120 && mapSize.y > 100) {
+      const point = L.point(
+        60 + Math.random() * (mapSize.x - 120),
+        55 + Math.random() * (mapSize.y - 100)
+      );
+      const pulse = L.circleMarker(map.containerPointToLatLng(point), {
+        radius: 9,
+        color: "#1f6a4c",
+        weight: 2,
+        fillColor: "#2da66d",
+        fillOpacity: 0.5,
+        interactive: false,
+        className: "map-random-pulse"
+      }).addTo(map);
+
+      window.setTimeout(() => {
+        map.removeLayer(pulse);
+        scheduleMapPulse();
+      }, 2000);
+      return;
+    }
+
+    scheduleMapPulse();
+  }, delay);
+}
+
 function updateCountdown() {
   const now = new Date();
   const targetEdition = getTargetEdition(now);
+
+  updateTeamRevealCountdown(now);
 
   const friday = targetEdition.fridayBeforePentecost;
   const mondayEnd = targetEdition.pentecostMondayEnd;
 
   //countdownEls.targetDateText.textContent = `Doelmoment: vrijdag ${formatDateNl(friday)} (${targetEdition.year})`;
-  countdownEls.targetDateText.textContent = `Doelmoment: pinksteren ${targetEdition.year}`;
+  //countdownEls.targetDateText.textContent = `Pinksterweekend van vrijdag 14 tot maandag 17 Mei ${targetEdition.year}`;
+  countdownEls.targetDateText.textContent = `Pinksterweekend van vrijdag 14 tot maandag 17 Mei`;
 
   if (now < friday) {
     const remaining = getRemainingParts(friday, now);
@@ -261,8 +285,29 @@ function updateCountdown() {
   updateMapForDate(targetEdition, now);
 }
 
+function updateTeamRevealCountdown(now) {
+  const revealDate = new Date(2027, 2, 1);
+  const remaining = getRemainingParts(revealDate, now);
+
+  if (remaining.diff <= 0) {
+    teamCountdownEls.days.textContent = "00";
+    teamCountdownEls.hours.textContent = "00";
+    teamCountdownEls.minutes.textContent = "00";
+    teamCountdownEls.seconds.textContent = "00";
+    teamCountdownEls.status.textContent = "Vanaf vandaag mogen de spelersnamen bekend worden gemaakt.";
+    return;
+  }
+
+  teamCountdownEls.days.textContent = pad(remaining.days);
+  teamCountdownEls.hours.textContent = pad(remaining.hours);
+  teamCountdownEls.minutes.textContent = pad(remaining.minutes);
+  teamCountdownEls.seconds.textContent = pad(remaining.seconds);
+  teamCountdownEls.status.textContent = "De teamindeling wordt bekendgemaakt op 1 maart 2027.";
+}
+
 updateCountdown();
 setInterval(updateCountdown, 1000);
+scheduleMapPulse();
 
 if (recenterMapBtn) {
   recenterMapBtn.addEventListener("click", () => {

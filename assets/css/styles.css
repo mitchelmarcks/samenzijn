@@ -3,6 +3,7 @@
   --green-700: #1f6a4c;
   --green-500: #2da66d;
   --green-100: #eaf7ef;
+  --sunshine: #f2c14e;
   --white: #ffffff;
   --ink: #12231c;
   --soft-shadow: 0 12px 36px rgba(15, 59, 42, 0.14);
@@ -17,9 +18,9 @@ body {
   font-family: "Manrope", "Segoe UI", sans-serif;
   color: var(--ink);
   background:
-    radial-gradient(circle at 8% 8%, rgba(45, 166, 109, 0.2), transparent 40%),
-    radial-gradient(circle at 95% 10%, rgba(31, 106, 76, 0.25), transparent 35%),
-    linear-gradient(165deg, #f8fffb 0%, #f2fbf5 45%, #ecf8f1 100%);
+    radial-gradient(ellipse at 8% 8%, rgba(45, 166, 109, 0.2), transparent 28rem),
+    radial-gradient(ellipse at 92% 24%, rgba(242, 193, 78, 0.2), transparent 26rem),
+    linear-gradient(155deg, #e8f6eb 0%, #f5f8e9 54%, #fff1ce 100%);
   min-height: 100vh;
   line-height: 1.5;
 }
@@ -28,23 +29,63 @@ body {
   position: fixed;
   border-radius: 50%;
   z-index: -1;
-  filter: blur(2px);
+  pointer-events: none;
 }
 
 .bg-shape-1 {
-  width: 360px;
-  height: 360px;
-  background: rgba(31, 106, 76, 0.14);
-  top: -120px;
-  right: -80px;
+  width: 440px;
+  height: 440px;
+  background:
+    radial-gradient(circle, rgba(242, 193, 78, 0.7) 0 4px, transparent 5px),
+    radial-gradient(circle, transparent 0 34%, rgba(31, 106, 76, 0.1) 34.5% 35%, transparent 35.5%),
+    radial-gradient(circle, transparent 0 66%, rgba(31, 106, 76, 0.07) 66.5% 67%, transparent 67.5%);
+  top: -175px;
+  right: -160px;
 }
 
 .bg-shape-2 {
-  width: 280px;
-  height: 280px;
-  background: rgba(45, 166, 109, 0.13);
-  left: -90px;
-  bottom: 10%;
+  width: 340px;
+  height: 340px;
+  background:
+    radial-gradient(circle, transparent 0 40%, rgba(31, 106, 76, 0.09) 40.5% 41%, transparent 41.5%),
+    radial-gradient(circle, transparent 0 72%, rgba(31, 106, 76, 0.06) 72.5% 73%, transparent 73.5%);
+  left: -205px;
+  bottom: 8%;
+}
+
+.club-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 18px;
+  padding: 7px 13px;
+  border: 1px solid rgba(15, 59, 42, 0.15);
+  border-radius: 999px;
+  background: var(--green-900);
+  color: var(--white);
+  box-shadow: 0 5px 16px rgba(15, 59, 42, 0.16);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.club-logo {
+  display: block;
+  width: 92px;
+  height: 92px;
+  flex: 0 0 auto;
+  padding: 4px;
+  border: 1px solid rgba(15, 59, 42, 0.14);
+  border-radius: 20px;
+  background: var(--white);
+  object-fit: contain;
+  box-shadow: 0 6px 18px rgba(15, 59, 42, 0.2);
+}
+
+.club-tag span {
+  color: var(--sunshine);
+  font-size: 1rem;
 }
 
 .hero {
@@ -73,7 +114,15 @@ h1 {
   font-size: clamp(2.6rem, 7vw, 5rem);
   line-height: 0.95;
   color: var(--green-900);
-  margin-top: 14px;
+  margin: 0;
+}
+
+.hero-title-lockup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: 14px 0;
 }
 
 .intro {
@@ -192,10 +241,118 @@ main {
   border: 1px solid rgba(31, 106, 76, 0.22);
 }
 
+.map-random-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: map-random-pulse 2s ease-out forwards;
+}
+
+@keyframes map-random-pulse {
+  0% {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+  12% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  82% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+}
+
 .info-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
+}
+
+.team-reveal-panel {
+  overflow: hidden;
+  position: relative;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 130%, rgba(45, 166, 109, 0.2), transparent 58%),
+    rgba(255, 255, 255, 0.92);
+}
+
+.team-reveal-panel h2 {
+  margin: 8px 0;
+  color: var(--green-900);
+}
+
+.team-reveal-panel .eyebrow {
+  color: var(--green-700);
+  font-weight: 700;
+}
+
+.team-reveal-date,
+.team-reveal-status {
+  margin: 8px 0 0;
+  color: #2b5845;
+}
+
+.teams-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 24px;
+  text-align: left;
+}
+
+.teams-grid .info-card {
+  background-position: center;
+  background-size: cover;
+}
+
+.teams-grid .team-card-belize {
+  background-image: linear-gradient(rgba(251, 255, 252, 0.82), rgba(251, 255, 252, 0.82)), url("../images/Belize-Flag.jpg");
+}
+
+.teams-grid .team-card-burundi {
+  background-image: linear-gradient(rgba(251, 255, 252, 0.82), rgba(251, 255, 252, 0.82)), url("../images/Burundi-Flag.jpg");
+}
+
+.teams-grid .team-card-guyana {
+  background-image: linear-gradient(rgba(251, 255, 252, 0.82), rgba(251, 255, 252, 0.82)), url("../images/Guyana-Flag.jpg");
+}
+
+.teams-grid .team-card-kirgizie {
+  background-image: linear-gradient(rgba(251, 255, 252, 0.82), rgba(251, 255, 252, 0.82)), url("../images/Kirgizie-Flag.jpg");
+}
+
+.team-countdown {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 110px));
+  justify-content: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.team-countdown-unit {
+  display: grid;
+  gap: 2px;
+  padding: 12px 8px;
+  border: 1px solid rgba(31, 106, 76, 0.2);
+  border-radius: 14px;
+  background: linear-gradient(150deg, #f5fff8, #e8f8ee);
+}
+
+.team-countdown-unit span:first-child {
+  color: var(--green-900);
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.team-countdown-unit span:last-child {
+  color: #38634f;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .info-card {
@@ -339,10 +496,36 @@ footer {
 
   .info-grid,
   .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .teams-grid {
     grid-template-columns: 1fr;
   }
 
   #map {
     height: 360px;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero-title-lockup {
+    gap: 12px;
+  }
+
+  .club-logo {
+    width: 68px;
+    height: 68px;
+    border-radius: 15px;
+  }
+
+  .hero-title-lockup h1 {
+    font-size: clamp(2.1rem, 9vw, 3.5rem);
+  }
+
+  .team-countdown {
+    grid-template-columns: repeat(2, minmax(0, 110px));
   }
 }
