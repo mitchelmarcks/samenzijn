@@ -41,11 +41,11 @@ let lastStageKey = null;
 const locations = {
   europe: { center: [54.5, 15], zoom: 4, phase: "Ergens in Europa...", note: "Brede aanloop: we tonen Europa." },
   benelux: { center: [50.85, 4.35], zoom: 6, phase: "Benelux", note: "Naarmate de tijd vordert komen we dichter bij onze locatie." },
-  country: { center: [17.1899, -88.4976], zoom: 8, phase: "Land", note: "Je ziet nu het land van bestemming, blijf de site volgen voor verdere updates."},
-  region: { center: [-3.3731, 29.9189], zoom: 10, phase: "Regio", note: "Weer een stukje dichter bij onze locatie." },
-  province: { center: [4.8604, -58.9302], zoom: 11, phase: "Omgeving", note: "Zie jij al waar we heen gaan?." },
-  city: { center: [41.2044, 74.7661], zoom: 12, phase: "Stad", note: "Het weekend komt dichterbij, wat dacht je van een kroegentochtje." },
-  exact: { center: [46.8182, 8.2275], zoom: 16, phase: "Accomodatie", note: "Locatie bekend!! pak je tas en maak je gereed voor een geweldige editie!" }
+  country: { center: [50.85, 4.35], zoom: 8, phase: "Land", note: "Je ziet nu het land van bestemming, blijf de site volgen voor verdere updates."},
+  region: { center: [50.85, 4.35], zoom: 10, phase: "Regio", note: "Weer een stukje dichter bij onze locatie." },
+  province: { center: [50.85, 4.35], zoom: 11, phase: "Omgeving", note: "Zie jij al waar we heen gaan?." },
+  city: { center: [50.85, 4.35], zoom: 12, phase: "Stad", note: "Het weekend komt dichterbij, wat dacht je van een kroegentochtje." },
+  exact: { center: [50.85, 4.35], zoom: 16, phase: "Accomodatie", note: "Locatie bekend!! pak je tas en maak je gereed voor een geweldige editie!" }
 };
 
 function getEasterSunday(year) {
