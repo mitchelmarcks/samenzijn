@@ -16,6 +16,9 @@ const countdownEls = {
 const mapPhaseEl = document.getElementById("mapPhase");
 const mapNoteEl = document.getElementById("mapNote");
 const recenterMapBtn = document.getElementById("recenterMapBtn");
+const teamTaskBtn = document.getElementById("teamTaskBtn");
+const teamTaskDialog = document.getElementById("teamTaskDialog");
+const teamTaskCloseBtn = document.getElementById("teamTaskCloseBtn");
 const galleryItems = document.querySelectorAll(".gallery-item");
 const lightboxEl = document.getElementById("imageLightbox");
 const lightboxImageEl = document.getElementById("lightboxImage");
@@ -285,6 +288,18 @@ if (recenterMapBtn) {
     const now = new Date();
     const targetEdition = getTargetEdition(now);
     updateMapForDate(targetEdition, now, { forceCenter: true });
+  });
+}
+
+if (teamTaskBtn && teamTaskDialog instanceof HTMLDialogElement) {
+  teamTaskBtn.addEventListener("click", () => {
+    teamTaskDialog.showModal();
+  });
+}
+
+if (teamTaskCloseBtn && teamTaskDialog instanceof HTMLDialogElement) {
+  teamTaskCloseBtn.addEventListener("click", () => {
+    teamTaskDialog.close();
   });
 }
 

@@ -93,6 +93,9 @@
           <p>Teamindeling volgt...</p>
         </article>
       </div>
+      <button type="button" class="center-btn" id="teamTaskBtn" aria-haspopup="dialog" aria-controls="teamTaskDialog">
+        Team opdracht
+      </button>
     </section>
 
     <section class="panel info-panel" aria-labelledby="accommodation-title">
@@ -102,24 +105,39 @@
     </section>
 
     <section class="panel info-panel" aria-labelledby="program-title">
-      <h2 id="program-title">Programma</h2>
-      <p class="map-note">Een paar momenten kunnen we alvast verklappen. De rest van het programma blijft nog even geheim.</p>
+      <h2 id="program-title">Agenda</h2>
+      <p class="map-note">Zodra we dichter bij het pinksterweekend komen, zullen ook de activiteiten op zaterdag en zondag bekend worden gemaakt.</p>
       <ol class="program-agenda">
         <li>
-          <h3>Vrijdag</h3>
-          <p>We trappen het weekend aan het einde van de middag af met een borrel en een hapje.</p>
+          <h3>Vrijdag 19 Februari</h3>
+          <ul class="agenda-events">
+            <li><time datetime="20:30">20:30</time><span>Informatie avond bij Ons Café.</span></li>
+          </ul>
         </li>
         <li>
-          <h3>Zaterdag</h3>
-          <p>De invulling blijft nog even geheim.</p>
+          <h3>Vrijdag 14 Mei</h3>
+          <ul class="agenda-events">
+            <li><time datetime="15:00">15:00</time><span>Welkom met een hapje en een drankje.</span></li>
+          </ul>
         </li>
         <li>
-          <h3>Zondag</h3>
-          <p>Ook deze dag houden we nog een verrassing.</p>
+          <h3>Zaterdag 15 Mei</h3>
+          <ul class="agenda-events">
+            <li><time datetime="10:00">10:00</time><span>Start van de activiteiten.</span></li>
+          </ul>
         </li>
         <li>
-          <h3>Maandag</h3>
-          <p>We sluiten het weekend af met de grote schoonmaak.</p>
+          <h3>Zondag 16 Mei</h3>
+          <ul class="agenda-events">
+            <li><time datetime="18:00">18:00</time><span>Team opdracht: Een reis rond de wereld.</span></li>
+          </ul>
+        </li>
+        <li>
+          <h3>Maandag 17 Mei</h3>
+          <ul class="agenda-events">
+            <li><time datetime="09:00">09:00</time><span>De grote schoonmaak.</span></li>
+            <li><time datetime="11:00">11:00</time><span>Einde SamenZijn 2027.</span></li>
+          </ul>
         </li>
       </ol>
     </section>
@@ -139,6 +157,15 @@
       </div>
     </section>
   </main>
+
+  <dialog class="team-task-dialog" id="teamTaskDialog" aria-labelledby="teamTaskTitle">
+    <div class="team-task-dialog-content">
+      <button type="button" class="lightbox-close" id="teamTaskCloseBtn" aria-label="Sluit teamopdracht">X</button>
+      <h2 id="teamTaskTitle">Teamopdracht</h2>
+      <p>De opdracht wordt later bekendgemaakt. Eén ding kunnen we alvast verklappen: de landen die jullie vertegenwoordigen spelen een rol.</p>
+      <span class="badge">Wordt vervolgd</span>
+    </div>
+  </dialog>
 
   <div class="lightbox" id="imageLightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Vergrote foto">
     <div class="lightbox-content">
