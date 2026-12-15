@@ -296,6 +296,11 @@ main {
   color: #2b5845;
 }
 
+.team-task-note {
+  margin: 18px 0 12px;
+  color: #2b5845;
+}
+
 .teams-grid {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   margin-top: 24px;
